@@ -44,7 +44,7 @@ function parseNodes(parent: ParentNode, warnings: string[]): FormattedNode[] {
     if (tag === 'a') {
       const href = node.getAttribute('href') ?? '';
       try {
-        const url = new URL(href, document.baseURI);
+        const url = new URL(href);
         if (['http:', 'https:', 'mailto:'].includes(url.protocol)) return [{ type: 'link', href: url.href, children: nested() }];
       } catch { /* invalid links are kept as plain text */ }
       return nested();

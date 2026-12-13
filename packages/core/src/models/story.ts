@@ -1,0 +1,11 @@
+import { z } from 'zod';
+export const StorySourceSchema=z.enum(['fanfiction-net','ao3','wattpad','generic','manual']);
+export type StorySource=z.infer<typeof StorySourceSchema>;
+export const StoryStatusSchema=z.enum(['ongoing','complete','hiatus','unknown']);
+export type StoryStatus=z.infer<typeof StoryStatusSchema>;
+export const StorySchema=z.object({id:z.string().min(1),source:StorySourceSchema,sourceId:z.string().optional(),sourceUrl:z.string().url().optional(),title:z.string().trim().min(1).max(500),authorName:z.string().trim().min(1).max(300),description:z.string().default(''),language:z.string().default('und'),rating:z.string().optional(),status:StoryStatusSchema.default('unknown'),fandoms:z.array(z.string()).default([]),characters:z.array(z.string()).default([]),relationships:z.array(z.string()).default([]),tags:z.array(z.string()).default([]),coverAssetId:z.string().optional(),wordCount:z.number().int().nonnegative().optional(),chapterCount:z.number().int().nonnegative().default(0),contentHash:z.string().optional(),importedAt:z.string().datetime(),updatedAt:z.string().datetime(),rightsBasis:z.enum(['author-authorized','user-owned','public-domain','personal-copy']).optional()});
+export type Story=z.infer<typeof StorySchema>;
+export const ChapterSchema=z.object({id:z.string().min(1),storyId:z.string().min(1),ordinal:z.number().int().nonnegative(),title:z.string().default(''),authorNoteBefore:z.string().optional(),authorNoteAfter:z.string().optional(),content:z.array(z.any()),wordCount:z.number().int().nonnegative().optional(),contentHash:z.string().optional(),importedAt:z.string().datetime()});
+export type Chapter=z.infer<typeof ChapterSchema>;
+export const ReadingProgressSchema=z.object({storyId:z.string().min(1),chapterId:z.string().min(1),location:z.number().min(0).max(1).default(0),updatedAt:z.string().datetime()});
+export type ReadingProgress=z.infer<typeof ReadingProgressSchema>;
